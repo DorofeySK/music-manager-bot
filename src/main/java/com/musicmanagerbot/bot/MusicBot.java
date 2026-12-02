@@ -1,38 +1,48 @@
 package com.musicmanagerbot.bot;
 
-import java.util.List;
-import java.util.Locale;
-import java.util.Set;
-
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.stereotype.Component;
 import org.telegram.telegrambots.longpolling.interfaces.LongPollingUpdateConsumer;
+import org.telegram.telegrambots.longpolling.starter.SpringLongPollingBot;
+import org.telegram.telegrambots.longpolling.util.LongPollingSingleThreadUpdateConsumer;
 import org.telegram.telegrambots.meta.api.methods.send.SendMessage;
 import org.telegram.telegrambots.meta.api.objects.Update;
 import org.telegram.telegrambots.meta.exceptions.TelegramApiException;
 import org.telegram.telegrambots.meta.generics.TelegramClient;
 
-public class MusicBot implements LongPollingUpdateConsumer {
+@SuppressWarnings("deprecation")
+@Component
+public class MusicBot implements SpringLongPollingBot, LongPollingSingleThreadUpdateConsumer   {
 
 	private final TelegramClient client;
-	private final String botUsername;
+	private final String token;
 	
-	public MusicBot(TelegramClient client, String botUsername) {
+	public MusicBot(@Qualifier("telegramClient") TelegramClient client, @Qualifier("botToken") String token) {
 		this.client = client;
-		this.botUsername = botUsername.toLowerCase(Locale.ROOT);
+		this.token = token;
 	}
-	
+
 	@Override
-	public void consume(List<Update> updates) {
-		updates.forEach(u -> processUpdate(u));
+	public void consume(Update update) {
+		if (update.hasMessage() && update.getMessage().hasText()) {
+			long chatId = update.getMessage().getChatId();
+			SendMessage msg = SendMessage.builder().chatId(chatId).text(update.toString()).build();
+			try {
+				client.execute(msg);
+	        } catch (TelegramApiException e) {
+	            e.printStackTrace();
+	        }
+		}
 	}
-	
-	private void processUpdate(Update update) {
-		long chatId = update.getMessage().getChatId();
-		SendMessage msg = SendMessage.builder().chatId(chatId).text(update.toString()).build();
-		try {
-			client.execute(msg);
-        } catch (TelegramApiException e) {
-            e.printStackTrace();
-        }
+
+	@Override
+	public String getBotToken() {
+		return token;
+	}
+
+	@Override
+	public LongPollingUpdateConsumer getUpdatesConsumer() {
+		return this;
 	}
 	
 }
