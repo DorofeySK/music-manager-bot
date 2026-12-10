@@ -14,4 +14,12 @@ public class MessageHandler {
 		}
 		return rs;
 	}
+	
+	private void processAdd() {
+		
+	}
+	
+	private void processCreateEvent() {
+		
+	}
 }
