@@ -60,13 +60,6 @@ public class BotConfiguration {
             @Qualifier("okClient") OkHttpClient okClient,
             @Qualifier("botToken") String botToken
     ) {
-        return new OkHttpTelegramClient(okClient, botToken);
-    }
-
-    @Bean(value = "telegramBotsApplication")
-    TelegramBotsLongPollingApplication telegramBotsApplication(
-            @Qualifier("okClient") OkHttpClient okClient
-    ) {
-    	return new TelegramBotsLongPollingApplication(ObjectMapper::new, () -> okClient);
+        return new OkHttpTelegramClient(/*okClient, */botToken);
     }
 }
