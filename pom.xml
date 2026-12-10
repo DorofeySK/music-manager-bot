@@ -28,19 +28,18 @@
 	</scm>
 	<properties>
 		<java.version>17</java.version>
-		<telegram.version>10.4.0</telegram.version>
 	</properties>
 	<dependencies>
 		<dependency>
-            <groupId>org.telegram</groupId>
-            <artifactId>telegrambots-longpolling</artifactId>
-            <version>${telegram.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>org.telegram</groupId>
-            <artifactId>telegrambots-client</artifactId>
-            <version>${telegram.version}</version>
-        </dependency>
+		  <groupId>org.telegram</groupId>
+		  <artifactId>telegrambots-springboot-longpolling-starter</artifactId>
+		  <version>10.3.0</version>
+		</dependency>
+		<dependency>
+		  <groupId>org.telegram</groupId>
+		  <artifactId>telegrambots-client</artifactId>
+		  <version>10.3.0</version>
+		</dependency>
 	
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
