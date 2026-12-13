@@ -18,23 +18,22 @@ public class MusicBot implements SpringLongPollingBot, LongPollingSingleThreadUp
 
 	private final TelegramClient client;
 	private final String token;
+	private final MessageHandler messageHandler;
 	
-	public MusicBot(@Qualifier("telegramClient") TelegramClient client, @Qualifier("botToken") String token) {
+	public MusicBot(@Qualifier("telegramClient") TelegramClient client, @Qualifier("botToken") String token, MessageHandler messageHandler) {
 		this.client = client;
 		this.token = token;
+		this.messageHandler = messageHandler;
 	}
 
 	@Override
 	public void consume(Update update) {
-		if (update.hasMessage() && update.getMessage().hasText()) {
-			long chatId = update.getMessage().getChatId();
-			SendMessage msg = SendMessage.builder().chatId(chatId).text(update.toString()).build();
-			try {
-				client.execute(msg);
-	        } catch (TelegramApiException e) {
-	            e.printStackTrace();
-	        }
-		}
+		SendMessage response = messageHandler.process(update);
+		try {
+			client.execute(response);
+        } catch (TelegramApiException e) {
+            e.printStackTrace();
+        }
 	}
 
 	@Override
