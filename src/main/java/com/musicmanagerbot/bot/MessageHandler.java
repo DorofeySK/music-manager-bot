@@ -6,6 +6,8 @@ import org.telegram.telegrambots.meta.api.objects.MessageEntity;
 import org.telegram.telegrambots.meta.api.objects.Update;
 import org.telegram.telegrambots.meta.api.objects.message.Message;
 
+import com.musicmanagerbot.entities.Event;
+import com.musicmanagerbot.entities.Source;
 import com.musicmanagerbot.repo.EventRepository;
 import com.musicmanagerbot.repo.SourceRepository;
 
@@ -41,17 +43,17 @@ public class MessageHandler {
 	}
 	
 	private String processAdd() {
-		sourceRepo.addSource();
+		sourceRepo.insert(new Source(null, null, null, null, null));
 		return "Source added";
 	}
 	
 	private String processCreateEvent() {
-		eventRepo.addEvent();
+		eventRepo.insert(new Event(null, null, null, null, false));
 		return "Event added";
 	}
 	
 	private String processRead() {
-		sourceRepo.readSources();
+		sourceRepo.findAll();
 		return "Readed";
 	}
 }
